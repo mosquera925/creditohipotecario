@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Crédito Hipotecario - Corporación SH</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    background: #e9f2f9;
+    color: #222;
+    line-height: 1.6;
+  }
+  header {
+    background: #014f86;
+    color: white;
+    padding: 1.5rem 1rem;
+    text-align: center;
+  }
+  header h1 {
+    margin: 0;
+    font-weight: 700;
+    font-size: 2rem;
+  }
+  header p {
+    margin: 0.5rem 0 0;
+    font-weight: 400;
+  }
+
+  main {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+  }
+
+  section {
+    background: white;
+    padding: 1.5rem 2rem;
+    margin-bottom: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  section h2 {
+    color: #014f86;
+    margin-top: 0;
+    margin-bottom: 1rem;
+    border-bottom: 3px solid #0288d1;
+    padding-bottom: 0.25rem;
+  }
+
+  /* Lista de requisitos y regulaciones */
+  ul.regulaciones, ul.requisitos {
+    list-style: none;
+    padding-left: 0;
+  }
+  ul.regulaciones li, ul.requisitos li {
+    padding-left: 1.5rem;
+    margin-bottom: 0.8rem;
+    position: relative;
+  }
+  ul.regulaciones li::before, ul.requisitos li::before {
+    content: '✔';
+    color: #0288d1;
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+  }
+
+  /* Tabla créditos */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+  }
+  thead {
+    background: linear-gradient(90deg, #0288d1, #014f86);
+    color: white;
+  }
+  th, td {
+    padding: 0.75rem 1rem;
+    border: 1px solid #ccc;
+    text-align: center;
+  }
+  tbody tr:hover {
+    background: #d0e7fb;
+  }
+
+  /* Ubicación oficinas */
+  .oficinas {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .oficina {
+    flex: 1 1 300px;
+    background: #f7fbff;
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.1);
+  }
+  .oficina h3 {
+    margin-top: 0;
+    color: #014f86;
+  }
+  .oficina a {
+    color: #0288d1;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .oficina a:hover {
+    text-decoration: underline;
+  }
+
+  /* Imagen mapa */
+  .mapa {
+    text-align: center;
+    margin-top: 1rem;
+  }
+  .mapa img {
+    max-width: 80%;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+
+  /* Nota legal */
+  .nota-legal-section {
+    text-align: center;
+    max-width: 800px;
+    margin: 2rem auto;
+  }
+  #notaLegal {
+    color: #000000;
+    font-family: Arial, sans-serif;
+    white-space: pre-line;
+    line-height: 1.5;
+    font-size: 15px;
+    background: #f0f4f8;
+    border-left: 5px solid #0288d1;
+    padding: 1rem 1.5rem;
+    border-radius: 5px;
+  }
+
+  /* Botón */
+  button {
+    background-color: #0288d1;
+    color: white;
+    border: none;
+    padding: 0.7rem 1.5rem;
+    font-size: 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: background-color 0.3s ease;
+  }
+  button:hover {
+    background-color: #014f86;
+  }
+
+  footer {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #555;
+    padding: 1rem;
+    background: #f0f4f8;
+  }
+
+  /* Sección de video testimonial */
+  .testimonios {
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .testimonios h2 {
+    font-size: 2.2rem;
+    color: #014f86;
+    margin: 40px 0 20px 0;
+    font-weight: 700;
+    position: relative;
+    z-index: 2;
+  }
+  .video-container {
+    position: relative;
+    width: 100%;
+    height: 70vh;
+    overflow: hidden;
+  }
+  .video-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .overlay {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.55);
+    padding: 15px 25px;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 1.3rem;
+    max-width: 90%;
+    backdrop-filter: blur(4px);
+  }
+  @media (max-width: 768px) {
+    .testimonios h2 {
+      font-size: 1.8rem;
+    }
+    .overlay {
+      font-size: 1rem;
+      padding: 10px 15px;
+      bottom: 20px;
+    }
+    .video-container {
+      height: 50vh;
+    }
+    .oficinas {
+      flex-direction: column;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Corporación SH</h1>
+  <p>Crédito hipotecario para adquisición de bienes a nivel nacional</p>
+</header>
+
+<main>
+  <section>
+    <h2>Instituciones Reguladoras</h2>
+    <ul class="regulaciones">
+      <li><strong>Superintendencia de Compañías:</strong> supervisa y controla actividades legales y financieras.</li>
+      <li><strong>Servicio de Rentas Internas (SRI):</strong> recaudación y control de impuestos.</li>
+      <li><strong>UAFE:</strong> prevención del lavado de activos y financiamiento del terrorismo.</li>
+    </ul>
+  </section>
+
+  <!-- Sección de video testimonial -->
+  <section class="testimonios">
+    <h2>Imagínate vivir en tu casa propia</h2>
+    <div class="video-container">
+      <video autoplay muted loop playsinline>
+        <source src="videos/videoplayback_5B1uV8zj (1).mp4" type="video/mp4">
+        Tu navegador no soporta la reproducción de videos.
+      </video>
+      <div class="overlay">
+        <p><b>Corporación SH</b> — te ayuda a cumplir tu sueño</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Oficina Principal</h2>
+    <div class="oficina">
+      <h3>Quito (Sucursal)</h3>
+      <p>Av. 6 de Diciembre e Irlanda, frente a parada de Ecovía Eloy Alfaro.</p>
+      <a href="https://www.google.com/maps/place/Av.+6+de+Diciembre+N34-147+e,+Quito+170505/@-0.1847265,-78.4792715,17z/data=!3m1!4b1!4m6!3m5!1s0x91d59a7e43b312d5:0xca4b5d13a5066cdf!8m2!3d-0.1847265!4d-78.4792715!16s%2Fg%2F11xtqbf3lg?entry=ttu&g_ep=EgoyMDI1MTAyOC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">📍 Ver en Google Maps</a>
+    </div>
+    <div class="mapa">
+      <img src="mapa/mapa.jpg" alt="Mapa con ubicación de oficinas Corporación SH" />
+      <p><em><b>Sede a nivel nacional: (Quito)</b></em></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tabla de Crédito Hipotecario</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Rango</th>
+          <th>Valor a financiar</th>
+          <th>Entrada</th>
+          <th>13 años (156 meses)</th>
+          <th>18 años (216 meses)</th>
+          <th>Tasa de interés</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>$40,000.00</td><td>$1,720.00</td><td>$396.00</td><td>$325.00</td><td>4.2%</td></tr>
+        <tr><td>2</td><td>$50,000.00</td><td>$2,200.00</td><td>$496.00</td><td>$406.00</td><td>4.2%</td></tr>
+        <tr><td>3</td><td>$60,000.00</td><td>$2,600.00</td><td>$595.00</td><td>$488.00</td><td>4.2%</td></tr>
+        <tr><td>4</td><td>$70,000.00</td><td>$2,800.00</td><td>$697.00</td><td>$569.00</td><td>4.2%</td></tr>
+        <tr><td>5</td><td>$80,000.00</td><td>$3,000.00</td><td>$793.00</td><td>$650.00</td><td>4.2%</td></tr>
+        <tr><td>6</td><td>$90,000.00</td><td>$3,200.00</td><td>$892.00</td><td>$732.00</td><td>4.2%</td></tr>
+        <tr><td>7</td><td>$100,000.00</td><td>$3,500.00</td><td>$991.00</td><td>$813.00</td><td>4.2%</td></tr>
+        <tr><td>8</td><td>$120,000.00</td><td>$3,800.00</td><td>$1,190.00</td><td>$976.00</td><td>4.2%</td></tr>
+        <tr><td>9</td><td>$150,000.00</td><td>$4,100.00</td><td>$1,486.00</td><td>$1,220.00</td><td>4.2%</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Requisitos para la Solicitud</h2>
+    <ul class="requisitos">
+      <li>Copia de cédula de identidad</li>
+      <li>Copia de papeleta de votación</li>
+      <li>Planilla de servicio básico (luz, agua, teléfono o internet)</li>
+      <li>Correo electrónico válido</li>
+      <li>3 referencias personales</li>
+      <li>Monto de entrada</li>
+      <li>Edad entre 18 y 65 años</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Bienes inmuebles que puedes adquirir</h2>
+    <ul class="requisitos">
+      <li><strong>Casa:</strong> compra de viviendas familiares.</li>
+      <li><strong>Departamento:</strong> compra de apartamentos.</li>
+      <li><strong>Terreno:</strong> adquisición de terrenos para uso diverso.</li>
+      <li><strong>Construcción:</strong> financiamiento para construcción propia.</li>
+      <li><strong>Local:</strong> compra de locales comerciales.</li>
+      <li><strong>Oficinas:</strong> compra o construcción de espacios de oficina.</li>
+      <li><strong>Finca:</strong> compra para uso agrícola o recreativo.</li>
+    </ul>
+  </section>
+
+  <section style="text-align:center;">
+    <p><b>Visita nuestro</b> <a href="https://mosquera925.github.io/catalogocasa/" target="_blank" style="color:#0288d1; font-weight:600;"><b>Catálogo de Casas - Corporación SH</b></a><i><b> (Solo en Quito)</b></i></p>
+  </section>
+
+  <section class="nota-legal-section">
+    <p id="notaLegal">
+      La información proporcionada es referencial y está sujeta a evaluación crediticia, políticas internas y normativas vigentes en Ecuador. El trámite es voluntario.
+    </p>
+    <button id="toggleNota">Ver Nota Legal Completa</button>
+  </section>
+</main>
+
+<footer>
+ <b>© 2025 Corporación SH — Todos los derechos reservados.</b>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Crear contenedor modal
+  const modal = document.createElement('div');
+  Object.assign(modal.style, {
+    position: 'fixed',
+    inset: 0,
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    background: 'rgba(0,0,0,0.6)',
+    zIndex: 1000,
+    padding: '10px',
+    fontFamily: 'Arial, sans-serif'
+  });
+
+  // Contenido del modal
+  const contenido = document.createElement('div');
+  Object.assign(contenido.style, {
+    background: '#2e7d32',  // Verde navideño
+    color: '#fff',
+    borderRadius: '12px',
+    padding: '15px 12px',
+    maxWidth: '350px',
+    width: '95%',
+    boxShadow: '0 5px 20px rgba(0,0,0,0.3)',
+    position: 'relative',
+    textAlign: 'center',
+    lineHeight: '1.4',
+    fontSize: '13px'
+  });
+
+  // Botón cerrar
+  const cerrar = document.createElement('button');
+  cerrar.textContent = '×';
+  Object.assign(cerrar.style, {
+    position: 'absolute',
+    top: '6px',
+    right: '6px',
+    width: '26px',
+    height: '26px',
+    border: 'none',
+    borderRadius: '50%',
+    background: '#000',
+    color: '#fff',
+    fontSize: '16px',
+    fontWeight: 'bold',
+    cursor: 'pointer'
+  });
+  cerrar.onclick = () => modal.remove();
+
+  // Árbol navideño con luces
+  const arbol = document.createElement('pre');
+  arbol.innerHTML = `
+        🎄✨
+       🎄🎄✨
+      🎄🎄🎄✨
+     🎄🎄🎄🎄✨
+    🎄🎄🎄🎄🎄✨
+   🎄🎄🎄🎄🎄🎄✨
+        |||
+  `;
+  arbol.style.margin = '0 0 8px 0';
+  arbol.style.fontSize = '18px';
+
+  // Mensaje positivo y motivador
+  const mensaje = document.createElement('div');
+  mensaje.innerHTML = `
+    <p style="font-weight:bold; font-size:15px; margin-bottom:6px; color:#ffeb3b;">🎅 ¡Feliz Navidad y un próspero Año Nuevo! 🎄</p>
+<p>Que esta época mágica llene tu corazón de esperanza, amor y nuevos comienzos. 🌟</p>
+<p>En <strong>Corporación SH</strong> creemos que cada sueño merece un hogar, y estamos aquí para ayudarte a hacerlo realidad. 🏠</p>
+<p>Tu esfuerzo, tu ilusión y tu fe pueden convertirse en las llaves de tu propia casa. 🔑</p>
+<p>💛 ¡Este nuevo año, haz que tu hogar sea el reflejo de todo lo que has trabajado y soñado!</p>
+
+   
+  `;
+
+  // Animación de luces parpadeantes en el árbol
+  let luces = ['✨','💡','🎀','❄️'];
+  setInterval(() => {
+    let lineas = arbol.innerHTML.split('\n');
+    for (let i = 0; i < lineas.length; i++) {
+      if (lineas[i].includes('✨')) {
+        lineas[i] = lineas[i].replace('✨', luces[Math.floor(Math.random() * luces.length)]);
+      }
+    }
+    arbol.innerHTML = lineas.join('\n');
+  }, 500);
+
+  // Agregar elementos al modal
+  contenido.appendChild(cerrar);
+  contenido.appendChild(arbol);
+  contenido.appendChild(mensaje);
+  modal.appendChild(contenido);
+  document.body.appendChild(modal);
+});
+</script>
+
+<script>
+  const btnNota = document.getElementById('toggleNota');
+  const nota = document.getElementById('notaLegal');
+  const textoCorto = "La información proporcionada es referencial y está sujeta a evaluación crediticia, políticas internas y normativas vigentes en Ecuador. El trámite es voluntario.";
+  const textoCompleto = `La presente información es de carácter informativo. La aprobación del crédito hipotecario y sus condiciones están sujetas a evaluación crediticia, políticas internas de la entidad financiera y normativa vigente en Ecuador. Todo trámite es libre y voluntario.
+
+Sobre la entrada:
+La entrada inicial es el primer compromiso financiero del comprador y una prueba de su capacidad de ahorro. El monto que el solicitante aporta reduce el riesgo para la institución financiera y evidencia disciplina financiera para ahorrar.
+
+Sobre los créditos hipotecarios:
+Un crédito hipotecario es un préstamo para adquisición, construcción o mejora de inmuebles. Los términos incluyen monto aprobado, tasa, plazo y cuotas. Estos establecen las obligaciones y derechos de ambas partes.
+
+Funcionamiento:
+- Evaluación del historial crediticio y situación financiera.
+- Determinación de monto, plazo y cuotas.
+- Tasas transparentes.
+- Supervisión del cumplimiento.
+- Asesoramiento al cliente.
+
+En resumen, el crédito hipotecario facilita el acceso a vivienda propia de forma planificada y segura.`;
+  btnNota.addEventListener('click', () => {
+    if (nota.textContent === textoCorto) {
+      nota.textContent = textoCompleto;
+      btnNota.textContent = "Ocultar Nota Legal";
+    } else {
+      nota.textContent = textoCorto;
+      btnNota.textContent = "Ver Nota Legal Completa";
+    }
+  });
+</script>
+
+
+</body>
+</html>
